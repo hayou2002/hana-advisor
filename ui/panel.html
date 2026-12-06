@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hana 顾问</title>
+    <link rel="stylesheet" href="./assets/hana-card.css" />
+    <link rel="stylesheet" href="./assets/panel.css" />
+  </head>
+  <body>
+    <main id="app" class="card advisor-card" aria-label="Hana 顾问">
+      <header class="card-head">
+        <div class="identity">
+          <span class="mark advisor-mark" aria-hidden="true">
+            <img src="./assets/mark.svg" alt="" />
+          </span>
+          <div class="identity-copy">
+            <div class="title-line">
+              <h1>Hana 顾问</h1>
+              <span id="statusDot" class="status-dot" data-tone="idle" aria-hidden="true"></span>
+            </div>
+            <p id="summary" class="summary">正在读取状态…</p>
+          </div>
+        </div>
+        <button id="refreshBtn" class="refresh-button" type="button" aria-label="刷新状态" title="刷新状态">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.6 6" />
+            <path d="M20 5v6h-6" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="card-scroll">
+        <p id="banner" class="banner" role="status" hidden></p>
+
+        <section class="block">
+          <div class="block-head">
+            <h2>顾问模型</h2>
+            <span id="modeBadge" class="badge">未配置</span>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span class="field-title">第二个模型</span>
+              <button id="rescanBtn" class="link-button" type="button">刷新目录</button>
+            </div>
+            <select id="modelSelect" aria-label="选择顾问模型">
+              <option value="">正在读取模型目录…</option>
+            </select>
+            <p id="modelHint" class="field-note"></p>
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-copy">
+              <span class="row-title">启用 advisor 工具</span>
+              <span id="enableNote" class="row-note">开启后，主 Agent 可以在会话里调用顾问。</span>
+            </div>
+            <label class="switch">
+              <input id="enabledSwitch" type="checkbox" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <h2>能力检查</h2>
+            <span class="badge">设置 → 安全 → 应用能力</span>
+          </div>
+          <div id="capabilityList" class="capability-list"></div>
+          <p class="field-note capability-hint">
+            工具可见性默认关闭。没有打开时，模型看不到 advisor；打开后建议在目标 Agent 的工具启停里也确认一次。
+          </p>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <h2>运行自检</h2>
+            <span id="testBadge" class="badge">未测试</span>
+          </div>
+          <div class="test-row">
+            <button id="testBtn" class="button primary" type="button">测试顾问模型</button>
+            <span id="testResult" class="field-note">发一条最小请求，确认模型和凭据可用。</span>
+          </div>
+
+          <details id="advanced" class="advanced">
+            <summary>高级参数</summary>
+            <div class="adv-grid">
+              <label class="adv-field">
+                <span>会话转写上限（字符）</span>
+                <input id="maxCharsInput" type="number" min="8000" max="400000" step="1000" />
+              </label>
+              <label class="adv-field">
+                <span>建议输出上限（token）</span>
+                <input id="maxTokensInput" type="number" min="256" max="32000" step="256" />
+              </label>
+              <label class="adv-field">
+                <span>单次超时（秒）</span>
+                <input id="timeoutInput" type="number" min="15" max="590" step="15" />
+              </label>
+              <label class="adv-field">
+                <span>推理档位</span>
+                <select id="effortSelect">
+                  <option value="">跟随默认</option>
+                </select>
+              </label>
+            </div>
+            <div class="apply-bar">
+              <button id="saveAdvancedBtn" class="button" type="button">保存参数</button>
+            </div>
+          </details>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <h2>最近顾问记录</h2>
+            <div class="block-tools">
+              <span id="historyCount" class="badge">0 条</span>
+              <button id="clearBtn" class="link-button danger-text" type="button">清空</button>
+            </div>
+          </div>
+          <div id="historyList" class="history-list"></div>
+          <div id="historyDetail" class="history-detail" hidden>
+            <div class="history-detail-head">
+              <strong id="historyDetailTitle">建议全文</strong>
+              <button id="historyDetailClose" class="link-button" type="button">收起</button>
+            </div>
+            <pre id="historyDetailBody"></pre>
+          </div>
+        </section>
+
+        <footer class="card-foot">
+          <span id="versionText">Hana 顾问</span>
+          <span id="footHint">调用后聊天里出现 🩵 顾问审阅</span>
+        </footer>
+      </div>
+    </main>
+
+    <script type="module" src="./assets/panel.js"></script>
+  </body>
+</html>

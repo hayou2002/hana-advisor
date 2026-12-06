@@ -1,0 +1,11 @@
+{
+  "name": "hana-advisor",
+  "version": "0.1.3",
+  "private": true,
+  "type": "module",
+  "description": "Hana v2 App: a zero-parameter advisor tool that forwards the current conversation to a second reviewer model.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check index.js"
+  }
+}

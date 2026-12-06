@@ -1,0 +1,37 @@
+{
+  "manifestVersion": 2,
+  "id": "hana-advisor",
+  "name": "Hana 顾问",
+  "version": "0.1.3",
+  "entry": "index.js",
+  "description": "动手前把当前会话交给第二个模型审阅：核对需求、指出风险、检查之前的建议有没有落实。",
+  "capabilities": [
+    "app/hooks.agent-before-start",
+    "app/models.infer",
+    "app/sessions.read",
+    "app/tools.expose-to-model"
+  ],
+  "contributes": {
+    "cards": [
+      {
+        "id": "panel",
+        "title": "Hana 顾问",
+        "description": "选择顾问模型、开启 advisor 工具、测试连接并查看最近的顾问记录。",
+        "route": "/panel.html",
+        "cardForm": "framed",
+        "titleMode": "auto",
+        "realization": "card",
+        "functionPanel": {
+          "id": "details",
+          "label": "顾问设置",
+          "route": "/panel.html"
+        },
+        "face": {
+          "image": "assets/cover.svg"
+        }
+      }
+    ]
+  },
+  "icon": "assets/icon.svg",
+  "minAppVersion": "1.6.22-beta"
+}
